@@ -1,0 +1,26 @@
+# Python / virtual env
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Project runtime artifacts
+models/
+reports/
+tmp/
+
+# CICIDS raw data (too large for regular git/GitHub)
+data/TrafficLabelling/*
+!data/TrafficLabelling/.gitkeep
+
+# Logs
+*.log

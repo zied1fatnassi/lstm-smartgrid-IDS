@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CICIDS Benchmark Dashboard</title>
+  <link rel="stylesheet" href="/dashboard/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="title">CICIDS2017 Coverage-Split Dashboard</h1>
+      <p id="subtitle">Run training jobs and review benchmark reports</p>
+    </div>
+    <div class="lang-switch">
+      <button id="lang-en" class="active">EN</button>
+      <button id="lang-fr">FR</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2 id="launcher-title">Run Launcher</h2>
+      <form id="single-run-form" class="grid-form">
+        <label>
+          <span id="label-model">Model</span>
+          <select id="model">
+            <option value="mlp">MLP</option>
+            <option value="transformer">Transformer</option>
+            <option value="xgboost">XGBoost</option>
+          </select>
+        </label>
+        <label>
+          <span id="label-epochs">Epochs</span>
+          <input id="epochs" type="number" min="1" value="1">
+        </label>
+        <label>
+          <span id="label-batch">Batch Size</span>
+          <input id="batch-size" type="number" min="32" value="2048">
+        </label>
+        <label>
+          <span id="label-thr">Threshold Strategy</span>
+          <select id="threshold-strategy">
+            <option value="f1">f1</option>
+            <option value="recall80">recall80</option>
+            <option value="youden">youden</option>
+            <option value="fixed">fixed</option>
+          </select>
+        </label>
+        <label>
+          <span id="label-fixed">Fixed Threshold</span>
+          <input id="fixed-threshold" type="number" step="0.0001" min="0" max="1" value="0.5">
+        </label>
+        <label>
+          <span id="label-seed">Seed</span>
+          <input id="seed" type="number" value="42">
+        </label>
+        <label>
+          <span id="label-missing">Fail on Missing Ratio</span>
+          <input id="missing-ratio" type="number" step="0.01" min="0" max="1" value="0.1">
+        </label>
+        <label class="wide">
+          <span id="label-data">Data Dir</span>
+          <input id="data-dir" type="text" value="data/TrafficLabelling">
+        </label>
+      </form>
+      <div class="actions">
+        <button id="run-single-btn">Run Selected Model</button>
+        <button id="run-benchmark-btn" class="secondary">Run Full Benchmark (MLP + Transformer + XGBoost)</button>
+      </div>
+      <p id="launcher-status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="jobs-title">Jobs</h2>
+      <div id="jobs-table-wrap" class="table-wrap"></div>
+      <h3 id="log-title">Job Log</h3>
+      <pre id="job-log"></pre>
+    </section>
+
+    <section class="card">
+      <h2 id="runs-title">Available Runs</h2>
+      <div class="actions">
+        <button id="refresh-runs-btn" class="secondary">Refresh Runs</button>
+      </div>
+      <div id="runs-table-wrap" class="table-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="detail-title">Run Detail</h2>
+      <div id="run-meta"></div>
+      <div id="metrics-cards" class="metrics-grid"></div>
+
+      <h3 id="threshold-candidates-title">Threshold Candidates</h3>
+      <div id="threshold-candidates-wrap" class="table-wrap"></div>
+
+      <h3 id="threshold-sweep-title">Threshold Sweep</h3>
+      <div id="threshold-sweep-wrap" class="table-wrap"></div>
+
+      <h3 id="figures-title">Figures</h3>
+      <div id="figures-wrap" class="figures-grid"></div>
+
+      <h3 id="artifacts-title">Artifacts</h3>
+      <ul id="artifacts-list"></ul>
+    </section>
+  </main>
+
+  <script src="/dashboard/app.js"></script>
+</body>
+</html>
